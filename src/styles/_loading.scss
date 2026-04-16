@@ -1,0 +1,60 @@
+// =============================================================================
+// _loading.scss — Full-screen loading overlay (LoadingScreen component)
+// =============================================================================
+
+@use './variables' as *;
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: $loading_zindex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $black_color;
+  cursor: none;
+}
+
+.loading-title {
+  font-size: $title_font_size;
+  font-weight: $font_weight_thin;
+  letter-spacing: $letter_spacing_extreme;
+  color: $white_color;
+  margin: 0;
+}
+
+.loading-caption {
+  font-size: $small_small_small_font_size;
+  letter-spacing: $letter_spacing_wide;
+  color: rgba($white_color, $dim_opacity);
+  margin-top: $margin;
+}
+
+.loading-bar-track {
+  width: $loading_bar_width;
+  height: $border_width_big;
+  background: rgba($white_color, $subtle_opacity);
+  border-radius: $border_width;
+  overflow: hidden;
+  margin-top: $margin;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: $ui_gradient_h;
+  border-radius: $border_width;
+  transition: width $transition_smooth ease-out;
+}
+
+@media (max-width: $phone_width) {
+  .loading-title {
+    font-size: $big_font_size;
+    letter-spacing: $letter_spacing_widest;
+  }
+
+  .loading-caption {
+    font-size: $tiny_font_size;
+    letter-spacing: $letter_spacing_normal;
+  }
+}

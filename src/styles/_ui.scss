@@ -1,0 +1,177 @@
+// =============================================================================
+// _ui.scss — Fixed UI elements
+//   • .overlay-layer    (invisible pointer-gated layer hosting children)
+//   • .aether-title     (top-center brand mark)
+//   • .logo-button      (top-left geometric mark)
+//   • .sound-toggle     (bottom-left audio toggle with animated bars)
+//   • .easter-egg-*     (click burst particles)
+// =============================================================================
+
+@use './variables' as *;
+
+// -- Overlay layer -----------------------------------------------------------
+
+.overlay-layer {
+  position: fixed;
+  inset: 0;
+  z-index: $overlay_zindex;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// -- Aether brand title ------------------------------------------------------
+
+.aether-title {
+  font-size: $small_font_size;
+  font-weight: $font_weight_thin;
+  letter-spacing: $letter_spacing_wider;
+  color: rgba($white_color, $mid_opacity);
+}
+
+// -- Logo hover animation ----------------------------------------------------
+
+.logo-button {
+  pointer-events: auto;
+  outline: none;
+  background: none;
+  border: none;
+  padding: 0;
+
+  svg {
+    circle, line, path {
+      transition: stroke $transition_smooth ease, fill $transition_smooth ease;
+    }
+  }
+
+  .logo-ring,
+  .logo-diamond {
+    transform-origin: 18px 18px;
+    transition: transform $transition_time ease;
+  }
+
+  &:hover {
+    .logo-ring {
+      transform: rotate(90deg);
+
+      circle, line {
+        stroke: var(--accent, #fff);
+      }
+    }
+
+    .logo-diamond {
+      transform: rotate(-90deg);
+
+      path {
+        stroke: var(--accent, #fff);
+      }
+    }
+
+    // Center dot
+    > svg > circle:last-of-type {
+      fill: var(--accent, #fff);
+    }
+  }
+}
+
+// -- Sound toggle ------------------------------------------------------------
+
+.sound-toggle {
+  border: $border_width solid rgba($white_color, 0.2);
+  border-radius: $circle_border_radius;
+  width: $sound_toggle_size;
+  height: $sound_toggle_size;
+  transition: transform $transition_smooth ease,
+              border-color $transition_smooth ease,
+              background $transition_smooth ease,
+              box-shadow $transition_smooth ease;
+
+  .sound-bars {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $border_width_big;
+    height: $sound_bar_height;
+  }
+
+  .sound-bar {
+    width: $border_width_big;
+    height: 100%;
+    background: rgba($white_color, $less_opacity);
+    border-radius: $border_width;
+    transform-origin: center;
+    transform: scaleY(0.25);
+    transition: transform $transition_slow ease, background $transition_smooth ease;
+  }
+
+  // Active state — each bar animates on its own rhythm for a noisy, organic feel
+  &:not(.sound-toggle--muted) .sound-bar {
+    animation: sound-noise 0.9s ease-in-out infinite alternate;
+
+    &:nth-child(1) { animation-duration: 0.55s; animation-delay: -0.1s; }
+    &:nth-child(2) { animation-duration: 0.8s;  animation-delay: -0.3s; }
+    &:nth-child(3) { animation-duration: 0.65s; animation-delay: -0.15s; }
+    &:nth-child(4) { animation-duration: 0.95s; animation-delay: -0.4s; }
+  }
+
+  &:hover {
+    transform: scale(1.15);
+    border-color: var(--accent, #fff);
+    background: rgba(var(--accent-rgb, 255, 255, 255), 0.08);
+    box-shadow: 0 0 15px 3px rgba(var(--accent-rgb, 255, 255, 255), 0.35);
+
+    .sound-bar {
+      background: var(--accent, #fff);
+      filter: drop-shadow(0 0 5px rgba(var(--accent-rgb, 255, 255, 255), $mid_opacity));
+    }
+  }
+}
+
+@keyframes sound-noise {
+  0%   { transform: scaleY(0.25); }
+  25%  { transform: scaleY(0.85); }
+  50%  { transform: scaleY(0.4); }
+  75%  { transform: scaleY(1); }
+  100% { transform: scaleY(0.55); }
+}
+
+// -- Easter egg particles ----------------------------------------------------
+
+.easter-egg-container {
+  position: fixed;
+  inset: 0;
+  z-index: $cursor_zindex - 1;
+  pointer-events: none;
+}
+
+.easter-egg-particle {
+  position: absolute;
+  border-radius: $circle_border_radius;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+// -- Mobile overrides --------------------------------------------------------
+
+@media (max-width: $phone_width) {
+  .aether-title {
+    font-size: $small_small_font_size;
+    letter-spacing: $letter_spacing_wide;
+    // Align vertical center with the Logo (Logo top 20px + height 36px → center 38px)
+    top: 30px !important;
+  }
+
+  .logo-button {
+    top: $layout_margin_mob !important;
+    left: $layout_margin_mob !important;
+  }
+
+  .sound-toggle {
+    bottom: $layout_margin_mob !important;
+    left: $layout_margin_mob !important;
+    width: $sound_toggle_size_mob !important;
+    height: $sound_toggle_size_mob !important;
+  }
+}

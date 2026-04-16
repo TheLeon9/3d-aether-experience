@@ -1,0 +1,232 @@
+// =============================================================================
+// _scroll.scss — Everything scroll-driven on screen
+//   • #scroll-wrapper / .scroll-container (Lenis container)
+//   • .scroll-progress-* (right-side vertical progress bar with chapter dots)
+//   • .scroll-indicator-* (bottom "Scroll to explore" hint)
+//   • .chapter-names-track / .chapter-name-item (left-side vertical label)
+// =============================================================================
+
+@use './variables' as *;
+
+// -- Scroll wrapper & container ----------------------------------------------
+
+#scroll-wrapper {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.scroll-container {
+  height: $scroll_height;
+  width: 100%;
+  position: relative;
+  pointer-events: none;
+}
+
+// -- Scroll progress bar -----------------------------------------------------
+
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  right: $layout_margin;
+  width: $border_width_big;
+  height: 100%;
+  z-index: $overlay_zindex;
+  pointer-events: none;
+  background: rgba($white_color, 0.06);
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: $ui_gradient_v;
+  will-change: height;
+}
+
+.scroll-progress-glow {
+  position: absolute;
+  right: calc(#{$dot_glow_size} / -2 + #{$border_width});  // pull outside the 2px track
+  top: 0;
+  width: $dot_glow_size;
+  height: $dot_glow_size;
+  margin-top: calc(#{$dot_glow_size} / -2);
+  border-radius: $circle_border_radius;
+  background: $ui_color_cyan;
+  box-shadow: 0 0 10px 3px rgba($ui_color_cyan, $mid_opacity);
+  will-change: top, opacity;
+  transition: opacity $transition_smooth ease;
+}
+
+.scroll-progress-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: $dot_size;
+  height: $dot_size;
+  margin-top: calc(#{$dot_size} / -2);
+  border-radius: $circle_border_radius;
+  background: rgba($white_color, 0.15);
+  border: $border_width solid rgba($white_color, $subtle_opacity);
+  transition: all $transition_slow ease;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: none;
+
+  // Larger hit area
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: $circle_border_radius;
+  }
+
+  // Roman numeral — left of dot (interior side)
+  .dot-number {
+    position: absolute;
+    right: calc(100% + $margin);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: $small_small_font_size;
+    letter-spacing: $letter_spacing_normal;
+    color: rgba($white_color, $less_less_opacity);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity $transition_slow ease;
+  }
+
+  &:hover {
+    width: $dot_size_hover;
+    height: $dot_size_hover;
+    margin-top: calc(#{$dot_size_hover} / -2);
+    background: var(--accent, #fff);
+    box-shadow: 0 0 12px 3px rgba(var(--accent-rgb, 255, 255, 255), 0.45);
+
+    .dot-number {
+      opacity: 1;
+      color: var(--accent, #fff);
+    }
+  }
+}
+
+.scroll-progress-dot.dot--active {
+  background: rgba($white_color, $less_opacity);
+  border-color: rgba($white_color, $less_less_opacity);
+  box-shadow: 0 0 6px 2px rgba($white_color, 0.2);
+}
+
+.scroll-progress-dot.dot--current {
+  width: $dot_size_current;
+  height: $dot_size_current;
+  margin-top: calc(#{$dot_size_current} / -2);
+  background: $ui_color_cyan;
+  border-color: rgba($ui_color_cyan, $less_opacity);
+  box-shadow: 0 0 10px 3px rgba($ui_color_cyan, $less_less_opacity);
+  animation: dot-pulse $pulse_time ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba($ui_color_cyan, $dim_opacity); }
+  50%      { box-shadow: 0 0 14px 5px rgba($ui_color_cyan, $less_opacity); }
+}
+
+// -- Scroll indicator (bottom "Scroll to explore") ---------------------------
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50%      { opacity: 1;   transform: scaleY(1); }
+}
+
+.scroll-indicator {
+  position: fixed;
+  bottom: $layout_margin;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $overlay_zindex;
+  pointer-events: none;
+}
+
+.scroll-indicator-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $small_margin;
+  opacity: 0;
+}
+
+.scroll-indicator-label {
+  font-size: $small_small_font_size;
+  letter-spacing: $letter_spacing_wide;
+  color: rgba($white_color, $mid_opacity);
+}
+
+.scroll-indicator-line {
+  width: $border_width;
+  height: $big_margin;
+  background: linear-gradient(to bottom, transparent, rgba($white_color, $mid_opacity));
+  animation: pulse $pulse_time ease-in-out infinite;
+}
+
+// -- Chapter names (left-side vertical label) --------------------------------
+
+.chapter-names-track {
+  position: fixed;
+  left: $layout_margin;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: $overlay_zindex;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.chapter-name-item {
+  font-size: $small_font_size;
+  letter-spacing: $letter_spacing_wide;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  transition: color $transition_time ease;
+}
+
+@media (max-width: $phone_width) {
+  .chapter-names-track {
+    left: $layout_margin_mob;
+  }
+
+  .scroll-progress-track {
+    right: $layout_margin_mob;
+  }
+
+  .chapter-name-item {
+    font-size: $small_small_font_size;
+    letter-spacing: $letter_spacing_normal;
+  }
+
+  .scroll-progress-dot .dot-number {
+    font-size: $small_small_small_font_size;
+    letter-spacing: $letter_spacing_tight;
+  }
+
+  .scroll-indicator {
+    bottom: $layout_margin_mob;
+  }
+
+  .scroll-indicator-inner {
+    gap: $small_small_margin;
+  }
+
+  .scroll-indicator-line {
+    height: $margin;
+  }
+
+  .scroll-indicator-label {
+    font-size: $small_small_small_font_size;
+    letter-spacing: $letter_spacing_normal;
+  }
+}

@@ -1,0 +1,77 @@
+// =============================================================================
+// globals.scss — Entry point
+//
+// Composes all per-concern SCSS partials:
+//   • _loading  — full-screen LoadingScreen
+//   • _cursor   — CustomCursor (ring, halo, dot, trail)
+//   • _scroll   — scroll wrapper/container, progress bar, indicator, side label
+//   • _chapter  — ChapterTitle typography
+//   • _ui       — overlay layer, logo, aether title, sound toggle, easter egg
+//
+// Only truly-global declarations (reset, html/body, base typography, ::selection)
+// live directly here. Design tokens come from _variables.scss.
+// =============================================================================
+
+@use './variables' as *;
+@use './loading';
+@use './cursor';
+@use './scroll';
+@use './chapter';
+@use './ui';
+
+// -- Reset -------------------------------------------------------------------
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: $black_color;
+  color: $white_color;
+  font-family: $font_body;
+}
+
+// -- Typography --------------------------------------------------------------
+
+h1, h2, h3 {
+  font-family: $font_heading;
+  font-weight: $font_weight_light;
+  letter-spacing: $letter_spacing_wider;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+// Any overlay element in full caps uses Syne — catches inline-styled uppercase
+// elements (ChapterTitle number, AetherTitle, ScrollIndicator, loading text).
+[style*="uppercase"],
+.chapter-name-item {
+  font-family: $font_heading;
+}
+
+h1 { font-size: clamp($title_font_size, 5vw, 48px); }
+h2 { font-size: clamp($big_font_size, 6vw, 72px); }
+h3 { font-size: clamp($medium_font_size, 3vw, $big_font_size); }
+
+p {
+  font-family: $font_body;
+  font-weight: $font_weight_regular;
+}
+
+// -- Selection ---------------------------------------------------------------
+// Dynamic accent color (driven by scroll chapter) over pure black.
+
+*::selection {
+  background-color: $black_color;
+  color: var(--accent, #fff);
+}
+
+*::-moz-selection {
+  background-color: $black_color;
+  color: var(--accent, #fff);
+}

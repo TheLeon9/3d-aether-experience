@@ -1,0 +1,74 @@
+// =============================================================================
+// _cursor.scss — Custom cursor, halo, dot, trail (CustomCursor component)
+//
+// Hidden on touch devices via CSS so the server/client render the same tree
+// (no hydration mismatch — the React component still mounts on touch).
+// =============================================================================
+
+@use './variables' as *;
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $cursor_size;
+  height: $cursor_size;
+  border-radius: $circle_border_radius;
+  border: $cursor_border;
+  pointer-events: none;
+  z-index: $cursor_zindex;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.custom-cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $cursor_halo_size;
+  height: $cursor_halo_size;
+  border-radius: $circle_border_radius;
+  pointer-events: none;
+  z-index: $cursor_zindex - 1;
+  mix-blend-mode: difference;
+  will-change: transform;
+  background: radial-gradient(circle, rgba($white_color, 0.15) 0%, transparent 70%);
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $cursor_dot_size;
+  height: $cursor_dot_size;
+  border-radius: $circle_border_radius;
+  background: $white_color;
+  pointer-events: none;
+  z-index: $cursor_zindex;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.cursor-trail-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $cursor_trail_size;
+  height: $cursor_trail_size;
+  border-radius: $circle_border_radius;
+  background: rgba($white_color, $less_opacity);
+  pointer-events: none;
+  z-index: $cursor_zindex - 2;
+  mix-blend-mode: difference;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot,
+  .custom-cursor-halo,
+  .cursor-trail-dot {
+    display: none;
+  }
+}

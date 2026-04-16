@@ -1,0 +1,57 @@
+// =============================================================================
+// _chapter.scss — ChapterTitle component typography
+//   • .char-reveal (per-character GSAP animation base state)
+//   • .chapter-number (roman numeral, accent color)
+//   • .chapter-name   (big h2 title)
+//   • .subtitle       (descriptive phrase below)
+// =============================================================================
+
+@use './variables' as *;
+
+.char-reveal {
+  display: inline-block;
+  opacity: 0;
+}
+
+.chapter-number {
+  font-size: $small_font_size;
+  font-weight: $font_weight_light;
+  letter-spacing: $letter_spacing_wider;
+  margin-bottom: $small_small_margin;
+}
+
+.chapter-name {
+  font-size: clamp($title_font_size, 6vw, 72px);
+  font-weight: $font_weight_thin;
+  letter-spacing: $letter_spacing_widest;
+  color: $white_color;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: $small_margin 0 0 0;
+  font-size: $small_small_font_size;
+  letter-spacing: $letter_spacing_normal;
+  color: rgba($white_color, $less_opacity);
+  font-weight: $font_weight_light;
+}
+
+@media (max-width: $phone_width) {
+  .chapter-number {
+    font-size: $small_small_font_size;
+    letter-spacing: $letter_spacing_wide;
+    margin-bottom: $small_small_margin;
+  }
+
+  .chapter-name {
+    font-size: $big_font_size;
+    letter-spacing: $letter_spacing_wide;
+  }
+
+  .subtitle {
+    font-size: $small_font_size;
+    letter-spacing: $letter_spacing_normal;
+    margin-top: $small_margin;
+  }
+}

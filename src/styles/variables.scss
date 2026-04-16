@@ -1,0 +1,111 @@
+// =============================================================================
+// variables.scss — Single source of truth for all design tokens
+//
+// All reusable values live here so they can be imported into any
+// SCSS file via:  @use '@/styles/variables' as *;
+//
+// Naming convention: $snake_case (consistent with PortFolio)
+// =============================================================================
+
+// -- Colors ------------------------------------------------------------------
+$black_color: #000;
+$white_color: #fff;
+
+// UI palette — used by the loading bar, scroll progress gradient,
+// current-chapter dot glow, etc. Kept in one place so swapping the vibe
+// of the whole UI is a single-file change.
+$ui_color_indigo: #6366f1;
+$ui_color_purple: #a855f7;
+$ui_color_cyan:   #06b6d4;
+
+$ui_gradient_h: linear-gradient(90deg, $ui_color_indigo, $ui_color_purple, $ui_color_cyan);
+$ui_gradient_v: linear-gradient(to bottom, $ui_color_indigo, $ui_color_purple, $ui_color_cyan);
+
+// -- Borders -----------------------------------------------------------------
+$small_border_radius:  4px;
+$border_radius:        10px;
+$circle_border_radius: 50%;
+$border_width:         1px;
+$border_width_big:     2px;
+
+// -- Fonts -------------------------------------------------------------------
+$font_heading: var(--font-heading), 'Syne', sans-serif;
+$font_body:    var(--font-body), 'Space Grotesk', sans-serif;
+
+$font_weight_thin:    200;
+$font_weight_light:   300;
+$font_weight_regular: 400;
+
+// -- Font sizes --------------------------------------------------------------
+$tiny_font_size:              8px;
+$small_small_small_font_size: 10px;
+$small_small_font_size:       12px;
+$small_font_size:             14px;
+$font_size:                   16px;
+$medium_font_size:            18px;
+$big_font_size:               24px;
+$title_font_size:             32px;
+
+// -- Letter spacing ----------------------------------------------------------
+$letter_spacing_tight:   1px;
+$letter_spacing_normal:  2px;
+$letter_spacing_wide:    4px;
+$letter_spacing_wider:   6px;
+$letter_spacing_widest:  8px;
+$letter_spacing_extreme: 12px;
+
+// -- Margins / spacing -------------------------------------------------------
+$small_small_margin: 5px;
+$small_margin:       10px;
+$margin:             20px;
+$big_margin:         40px;
+
+// -- Layout ------------------------------------------------------------------
+$layout_margin:     40px;
+$layout_margin_mob: 20px;
+
+// -- Responsive --------------------------------------------------------------
+$phone_width: 1000px;
+
+// -- Opacity -----------------------------------------------------------------
+$subtle_opacity:    0.1;
+$dim_opacity:       0.3;
+$less_less_opacity: 0.4;
+$mid_opacity:       0.5;
+$less_opacity:      0.6;
+$strong_opacity:    0.8;
+
+// -- Animations --------------------------------------------------------------
+$transition:        0.2s;
+$transition_smooth: 0.3s;
+$transition_slow:   0.4s;
+$transition_time:   0.6s;
+$text_animation:    1s;
+$pulse_time:        2s;
+
+// -- Cursor ------------------------------------------------------------------
+$cursor_size:       20px;
+$cursor_halo_size:  70px;
+$cursor_trail_size: 9px;
+$cursor_dot_size:   4px;
+$cursor_border:     $border_width_big solid rgba($white_color, $strong_opacity);
+$cursor_zindex:     9999;
+
+// -- UI element sizes --------------------------------------------------------
+$sound_toggle_size:     36px;
+$sound_toggle_size_mob: 30px;
+$sound_bar_height:      14px;
+
+// Scroll-progress dots (size + matching negative margin to keep them centered)
+$dot_size:         6px;
+$dot_size_current: 10px;
+$dot_size_hover:   12px;
+$dot_glow_size:    8px;
+
+// -- Z-index -----------------------------------------------------------------
+$overlay_zindex: 10;
+$loading_zindex: 100;
+
+// -- Sizes -------------------------------------------------------------------
+$loading_bar_width: 200px;
+$scroll_height:     750vh;
