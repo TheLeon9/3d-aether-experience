@@ -21,7 +21,7 @@ import { interpolatePaletteCss } from '@/lib/colorPalettes'
 const TRAIL_LENGTH = 8
 const TRAIL_INTERVAL = 3 // sample every N frames
 
-const INTERACTIVE_SELECTOR = 'button, a, [role="button"]'
+const INTERACTIVE_SELECTOR = 'button, a, [role="button"], .chapter-name-item, .scroll-indicator-label'
 
 //-- Component ----------------------------------------------------------------
 export default function CustomCursor() {
@@ -61,24 +61,26 @@ export default function CustomCursor() {
       dotPos.current.x = lerp(dotPos.current.x, targetX, 0.4)
       dotPos.current.y = lerp(dotPos.current.y, targetY, 0.4)
 
-      // Lerped hover growth — pulse damps out on hover so the cursor feels
-      // stable and "locked on" rather than breathing while anchored on a target.
+      // Lerped hover growth — on hover: ring+halo fade out, dot + trail shrink,
+      // giving a precise "locked-on" pointer rather than a larger target.
       const time = performance.now() * 0.001
       hoverProgress.current = lerp(hoverProgress.current, hoverTarget.current, 0.12)
       const h = hoverProgress.current
       const pulse = 1 + Math.sin(time * 2.5) * 0.13 * (1 - h * 0.85)
-      const hoverScale = 1 + h * 1.1
-      const ringScale = pulse * hoverScale
+      const shrink = 1 - h * 0.6
+      const fade = 1 - h
 
       if (ringRef.current) {
-        ringRef.current.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%) scale(${ringScale})`
+        ringRef.current.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%) scale(${pulse})`
+        ringRef.current.style.opacity = `${fade}`
       }
       if (haloRef.current) {
-        haloRef.current.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%) scale(${ringScale})`
+        haloRef.current.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%) scale(${pulse})`
+        haloRef.current.style.opacity = `${fade}`
         haloRef.current.style.background = `radial-gradient(circle, rgba(${ar},${ag},${ab},0.15) 0%, transparent 70%)`
       }
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${dotPos.current.x}px, ${dotPos.current.y}px) translate(-50%, -50%)`
+        dotRef.current.style.transform = `translate(${dotPos.current.x}px, ${dotPos.current.y}px) translate(-50%, -50%) scale(${shrink})`
       }
 
       // Trail — sample position every N frames
@@ -93,7 +95,7 @@ export default function CustomCursor() {
         if (!el) return
         const t = trail.current[i]
         const opacity = (1 - (i + 1) / TRAIL_LENGTH) * 0.45
-        const scale = 1 - (i + 1) / TRAIL_LENGTH * 0.5
+        const scale = (1 - (i + 1) / TRAIL_LENGTH * 0.5) * shrink
         el.style.transform = `translate(${t.x}px, ${t.y}px) translate(-50%, -50%) scale(${scale})`
         el.style.opacity = `${opacity}`
         el.style.background = `rgba(${ar},${ag},${ab},0.6)`

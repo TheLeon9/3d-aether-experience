@@ -35,6 +35,14 @@ body {
   background: $black_color;
   color: $white_color;
   font-family: $font_body;
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  html,
+  body {
+    cursor: auto;
+  }
 }
 
 // -- Typography --------------------------------------------------------------

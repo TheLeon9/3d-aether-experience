@@ -43,7 +43,7 @@ $small_small_font_size:       12px;
 $small_font_size:             14px;
 $font_size:                   16px;
 $medium_font_size:            18px;
-$big_font_size:               24px;
+$big_font_size:               28px;
 $title_font_size:             32px;
 
 // -- Letter spacing ----------------------------------------------------------
@@ -85,9 +85,9 @@ $pulse_time:        2s;
 
 // -- Cursor ------------------------------------------------------------------
 $cursor_size:       20px;
-$cursor_halo_size:  70px;
-$cursor_trail_size: 9px;
-$cursor_dot_size:   4px;
+$cursor_halo_size:  60px;
+$cursor_trail_size: 20px;
+$cursor_dot_size:   5px;
 $cursor_border:     $border_width_big solid rgba($white_color, $strong_opacity);
 $cursor_zindex:     9999;
 

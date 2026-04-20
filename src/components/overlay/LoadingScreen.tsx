@@ -63,6 +63,7 @@ export default function LoadingScreen() {
       <div
         className="loading-bar-track"
         role="progressbar"
+        aria-label="Loading progress"
         aria-valuenow={Math.round(progress)}
         aria-valuemin={0}
         aria-valuemax={100}

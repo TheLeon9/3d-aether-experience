@@ -31,7 +31,15 @@ export default function ScrollIndicator() {
     >
       <div ref={ref} className="scroll-indicator-inner">
         <div className="scroll-indicator-label" style={{ textTransform: 'uppercase' }}>
-          Scroll to explore
+          {'Scroll to explore'.split('').map((ch, i) => (
+            <span
+              key={i}
+              className="scroll-indicator-label__letter"
+              style={{ transitionDelay: `${i * 0.03}s` }}
+            >
+              {ch === ' ' ? '\u00a0' : ch}
+            </span>
+          ))}
         </div>
         <div className="scroll-indicator-line" />
       </div>

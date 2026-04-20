@@ -38,7 +38,16 @@ export default function ChapterNames() {
       if (ref.current) {
         if (chapter !== prevChapter.current) {
           prevChapter.current = chapter
-          ref.current.textContent = chapters[chapter].name
+          const name = chapters[chapter].name
+          ref.current.replaceChildren(
+            ...Array.from(name, (ch, i) => {
+              const span = document.createElement('span')
+              span.className = 'chapter-name-item__letter'
+              span.textContent = ch === ' ' ? '\u00a0' : ch
+              span.style.transitionDelay = `${i * 0.03}s`
+              return span
+            })
+          )
         }
         ref.current.style.color = `rgb(${ar},${ag},${ab})`
       }

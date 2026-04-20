@@ -14,6 +14,25 @@ import { chapters, chapterMidpoints, CHAPTER_COUNT } from '@/lib/chapterConfig'
 import { interpolatePaletteCss } from '@/lib/colorPalettes'
 import { getLenis } from '@/hooks/useSmoothScroll'
 
+//-- Helpers ------------------------------------------------------------------
+// Sample the fill's 3-stop gradient (primary@0 → secondary@0.5 → accent@1) at a
+// given vertical position, so passed dots match the trait's colour at their Y.
+function sampleGradient(
+  p: { r: number; g: number; b: number },
+  s: { r: number; g: number; b: number },
+  a: { r: number; g: number; b: number },
+  t: number,
+) {
+  const t2 = t <= 0.5 ? t * 2 : (t - 0.5) * 2
+  const from = t <= 0.5 ? p : s
+  const to = t <= 0.5 ? s : a
+  return {
+    r: Math.round(from.r + (to.r - from.r) * t2),
+    g: Math.round(from.g + (to.g - from.g) * t2),
+    b: Math.round(from.b + (to.b - from.b) * t2),
+  }
+}
+
 //-- Component ----------------------------------------------------------------
 export default function ScrollProgress() {
   const isLoaded = useStoreSelector((s) => s.isLoaded)
@@ -54,18 +73,33 @@ export default function ScrollProgress() {
         dot.classList.toggle('dot--active', isReached)
         dot.classList.toggle('dot--current', isCurrent)
 
+        const numEl = dot.querySelector<HTMLElement>('.dot-number')
+
         if (isCurrent) {
-          dot.style.background = `rgb(${ar},${ag},${ab})`
-          dot.style.borderColor = `rgba(${ar},${ag},${ab},0.6)`
-          dot.style.boxShadow = `0 0 10px 3px rgba(${ar},${ag},${ab},0.4)`
+          dot.style.setProperty('background', `rgb(${ar},${ag},${ab})`, 'important')
+          dot.style.setProperty('border-color', `rgba(${ar},${ag},${ab},0.6)`, 'important')
+          dot.style.setProperty('box-shadow', `0 0 10px 3px rgba(${ar},${ag},${ab},0.4)`, 'important')
+          if (numEl) {
+            numEl.style.color = `rgb(${ar},${ag},${ab})`
+            numEl.style.opacity = '1'
+          }
         } else if (isReached) {
-          dot.style.background = `rgba(${ar},${ag},${ab},0.6)`
-          dot.style.borderColor = `rgba(${ar},${ag},${ab},0.4)`
-          dot.style.boxShadow = `0 0 6px 2px rgba(${ar},${ag},${ab},0.2)`
+          const { r: dr, g: dg, b: db } = sampleGradient(colors.primary, colors.secondary, colors.accent, chapterMidpoints[i])
+          dot.style.setProperty('background', `rgb(${dr},${dg},${db})`, 'important')
+          dot.style.setProperty('border-color', `rgba(${dr},${dg},${db},0.7)`, 'important')
+          dot.style.setProperty('box-shadow', `0 0 8px 2px rgba(${dr},${dg},${db},0.45)`, 'important')
+          if (numEl) {
+            numEl.style.color = `rgb(${dr},${dg},${db})`
+            numEl.style.opacity = '1'
+          }
         } else {
-          dot.style.background = ''
-          dot.style.borderColor = ''
-          dot.style.boxShadow = ''
+          dot.style.removeProperty('background')
+          dot.style.removeProperty('border-color')
+          dot.style.removeProperty('box-shadow')
+          if (numEl) {
+            numEl.style.color = ''
+            numEl.style.opacity = ''
+          }
         }
       })
 

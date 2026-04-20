@@ -49,7 +49,9 @@ export default function AetherTitle() {
         cursor: 'none',
       }}
     >
-      AETHER
+      {'AETHER'.split('').map((ch, i) => (
+        <span key={i} className="aether-title__letter">{ch}</span>
+      ))}
     </div>
   )
 }

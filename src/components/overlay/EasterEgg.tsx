@@ -14,7 +14,7 @@ import gsap from 'gsap'
 import { playSlash } from '@/lib/audio'
 
 //-- Constants ----------------------------------------------------------------
-const PARTICLE_COUNT = 12
+const PARTICLE_COUNT = 28
 const COLORS = ['#ffffff', '#06b6d4', '#a855f7', '#6366f1', '#f59e0b']
 
 //-- Component ----------------------------------------------------------------
@@ -41,8 +41,8 @@ export default function EasterEgg() {
         container.appendChild(particle)
 
         const angle = (i / PARTICLE_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.8
-        const distance = 40 + Math.random() * 60
-        const size = 3 + Math.random() * 4
+        const distance = 140 + Math.random() * 200
+        const size = 8 + Math.random() * 12
 
         particle.style.width = `${size}px`
         particle.style.height = `${size}px`
@@ -52,7 +52,7 @@ export default function EasterEgg() {
           y: Math.sin(angle) * distance,
           opacity: 0,
           scale: 0,
-          duration: 0.6 + Math.random() * 0.3,
+          duration: 1 + Math.random() * 0.5,
           ease: 'power2.out',
           onComplete: () => {
             particle.remove()
